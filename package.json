@@ -24,6 +24,7 @@
     "@getnothing/ui": "*"
   },
   "devDependencies": {
+    "@getnothing/docs": "^0.1.4",
     "@getnothing/oxfmt": "^0.1.0",
     "@getnothing/oxlint": "^0.1.0",
     "@getnothing/typescript": "^0.1.0",

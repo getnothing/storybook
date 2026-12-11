@@ -3,3 +3,4 @@ storybook-static
 .turbo
 coverage
 *.log
+dist
