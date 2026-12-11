@@ -145,7 +145,7 @@ async function unreachableReason(element: HTMLElement): Promise<string | null> {
       const hitLayer = floatingLayer(hit);
       if (hitLayer && hitLayer !== layer) return null;
     }
-    return `covered by ${label(hits[0]!)}`;
+    return `covered by ${label(hits[0])}`;
   } finally {
     for (const { node, left, top } of before) node.scrollTo(left, top);
   }
