@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily, to pick up the components released in getnothing/ui since the last push here.
+  schedule:
+    - cron: '30 5 * * *'
 permissions:
   contents: read
   pages: write
