@@ -2,21 +2,31 @@
   "name": "@getnothing/storybook",
   "version": "0.0.0",
   "private": true,
-  "description": "Storybook for Nothing UI: foundations, component stories and story tests",
+  "description": "Storybook of nothing ui: foundations, every component story, theme and icon switchers, a11y and interaction tests.",
+  "homepage": "https://getnothing.github.io/storybook/",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getnothing/storybook.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build -o storybook-static",
     "check-types": "tsc -p tsconfig.json",
-    "test": "vitest run --project storybook"
+    "test": "vitest run --project storybook",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@getnothing/icons": "workspace:*",
-    "@getnothing/ui": "workspace:*"
+    "@getnothing/icons": "*",
+    "@getnothing/ui": "*"
   },
   "devDependencies": {
-    "@getnothing/typescript": "workspace:*",
+    "@getnothing/oxfmt": "^0.1.0",
+    "@getnothing/oxlint": "^0.1.0",
+    "@getnothing/typescript": "^0.1.0",
     "@storybook/addon-a11y": "^11.0.4",
     "@storybook/addon-docs": "^11.0.4",
     "@storybook/addon-vitest": "^11.0.4",
@@ -26,6 +36,9 @@
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/browser-playwright": "^5.1.2",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "*",
     "playwright": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

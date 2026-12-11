@@ -1,0 +1,17 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  pages:
+    uses: getnothing/config/.github/workflows/package-pages.yml@main
+    with:
+      path: apps/storybook
+      filter: '@getnothing/storybook'
+      command: pnpm build
+      output: storybook-static

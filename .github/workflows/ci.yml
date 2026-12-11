@@ -1,0 +1,12 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    uses: getnothing/config/.github/workflows/package-ci.yml@main
+    with:
+      path: apps/storybook
+      filter: '@getnothing/storybook'
+      playwright: true

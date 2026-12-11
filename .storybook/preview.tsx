@@ -2,7 +2,8 @@ import '@getnothing/ui/styles.css';
 import '@getnothing/ui/themes/neutral.css';
 import '@getnothing/ui/themes/neo-brutalist.css';
 import '@getnothing/ui/themes/editorial.css';
-import { IconProvider, type IconVariant } from '@getnothing/ui/icons';
+import '@getnothing/ui/themes/site.css';
+import { IconProvider, type IconVariant } from '@getnothing/icons';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
 
@@ -36,7 +37,7 @@ const preview: Preview = {
   initialGlobals: { theme: 'neutral', mode: 'light', density: 'default', iconStyle: 'regular' },
   globalTypes: {
     theme: {
-      description: 'Nothing UI theme',
+      description: 'nothing ui theme',
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
@@ -45,6 +46,7 @@ const preview: Preview = {
           { value: 'neutral', title: 'Neutral' },
           { value: 'neo-brutalist', title: 'Neo-brutalist' },
           { value: 'editorial', title: 'Editorial' },
+          { value: 'site', title: 'Site' },
         ],
       },
     },
