@@ -6,7 +6,7 @@
  * Two checks:
  * - the page never scrolls horizontally;
  * - every action (link, button, field, focusable element) can be brought into view and is the element a click at its
- *   centre lands on. Actions hidden from users (aria-hidden, inert, `tabindex="-1"`, visually hidden, no box) are
+ *   centre lands on (at the centre of one of its line boxes, for a link that wraps). Actions hidden from users (aria-hidden, inert, `tabindex="-1"`, visually hidden, no box) are
  *   skipped. An action inside a floating layer (`position: fixed`: popover, tooltip, dialog) is checked with its anchor
  *   in view, since the layer follows it. Being covered by another floating layer does not count: one open overlay
  *   covering the page is expected, and static showcases open several at once.
@@ -132,14 +132,20 @@ async function unreachableReason(element: HTMLElement): Promise<string | null> {
     const clipper = before.find(({ node, left, top }) => node.scrollLeft !== left || node.scrollTop !== top);
     if (clipper) return `clipped by an overflow: hidden ancestor (${label(clipper.node)})`;
     if (outside) return outside;
-    const rect = element.getBoundingClientRect();
-    const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    if (!hit) return 'nothing is hit at its centre';
-    // The action itself, one of its parts, or the <label> that forwards the click to it.
-    if (element.contains(hit) || (hit instanceof HTMLLabelElement && hit.control === element)) return null;
-    const hitLayer = floatingLayer(hit);
-    if (hitLayer && hitLayer !== layer) return null;
-    return `covered by ${label(hit)}`;
+    // An inline action that wraps (a link in running text) has one box per line: the centre of its bounding box can
+    // fall between them, on the text around it. It is reachable when a click at the centre of any box lands on it.
+    const hits = [...element.getClientRects()]
+      .filter((rect) => rect.width > 0 && rect.height > 0)
+      .map((rect) => document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2))
+      .filter((hit) => hit !== null);
+    if (hits.length === 0) return 'nothing is hit at its centre';
+    for (const hit of hits) {
+      // The action itself, one of its parts, or the <label> that forwards the click to it.
+      if (element.contains(hit) || (hit instanceof HTMLLabelElement && hit.control === element)) return null;
+      const hitLayer = floatingLayer(hit);
+      if (hitLayer && hitLayer !== layer) return null;
+    }
+    return `covered by ${label(hits[0]!)}`;
   } finally {
     for (const { node, left, top } of before) node.scrollTo(left, top);
   }
