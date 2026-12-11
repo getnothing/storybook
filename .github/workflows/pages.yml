@@ -16,5 +16,5 @@ jobs:
     with:
       path: apps/storybook
       filter: '@getnothing/storybook'
-      command: pnpm build
-      output: storybook-static
+      # The front door built by @getnothing/docs; the Storybook itself is published with nothing ui, under /ui/storybook/.
+      docs: true
