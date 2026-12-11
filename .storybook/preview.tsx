@@ -103,6 +103,13 @@ const preview: Preview = {
     a11y: { test: 'error' },
     // The decorator paints the theme background; neutralise Storybook's own.
     backgrounds: { disabled: true },
+    // Zoom levels as CSS viewports, in the toolbar and in the story tests (vitest.config.ts).
+    viewport: {
+      options: {
+        'zoom-400': { name: '400 % zoom (320 × 256)', styles: { width: '320px', height: '256px' }, type: 'mobile' },
+        'zoom-200': { name: '200 % zoom (640 × 400)', styles: { width: '640px', height: '400px' }, type: 'tablet' },
+      },
+    },
   },
 };
 
