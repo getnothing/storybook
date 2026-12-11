@@ -14,7 +14,7 @@
     "dev": "storybook dev -p 6006",
     "build": "storybook build -o storybook-static",
     "check-types": "tsc -p tsconfig.json",
-    "test": "vitest run --project storybook",
+    "test": "vitest run",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check"

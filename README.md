@@ -41,6 +41,10 @@ system), **density** and **icon style** on any story.
   adds the foundations (colours, typography, layout) and the Storybook setup.
 - Every story is also a test: Vitest runs them in headless Chromium with the a11y addon set to fail on any axe
   violation, plus each story's `play` interaction test.
+- Each story runs three times: on a desktop window (1200 × 900), at 400 % zoom (320 × 256 CSS px, WCAG 1.4.10) and at
+  200 % zoom (640 × 400 CSS px at a device pixel ratio of 2, WCAG 1.4.4). After each one, the reflow checks
+  (`.storybook/reflow.ts`) fail the story if the page scrolls horizontally or if an action cannot be brought into
+  view and clicked. Both zoom viewports are also in the toolbar.
 
 ## 🚀 Usage
 
@@ -67,7 +71,7 @@ pnpm --filter @getnothing/storybook dev
 
 ```text
 storybook/
-├── .storybook/   main and preview config, the theme / mode / density / icon toolbar
+├── .storybook/   main and preview config, the theme / mode / density / icon toolbar, the reflow checks
 └── src/          foundation stories (colours, typography, layout)
 ```
 

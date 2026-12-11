@@ -7,6 +7,8 @@ import { IconProvider, type IconVariant } from '@getnothing/icons';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
 
+import { assertReflow } from './reflow.ts';
+
 const densities = { compact: '0.85', default: '1', comfortable: '1.15' } as const;
 
 /**
@@ -34,6 +36,11 @@ const withNothingScope: Decorator = (Story, context) => {
 
 const preview: Preview = {
   decorators: [withNothingScope],
+  // After each story's play function: no horizontal scrolling and every action reachable (WCAG 1.4.4, 1.4.10).
+  // On a docs page the stories share one document, so only the story view (and the story tests) check it.
+  afterEach: async ({ parameters, viewMode }) => {
+    if (viewMode === 'story') await assertReflow(parameters);
+  },
   initialGlobals: { theme: 'neutral', mode: 'light', density: 'default', iconStyle: 'regular' },
   globalTypes: {
     theme: {
@@ -96,6 +103,13 @@ const preview: Preview = {
     a11y: { test: 'error' },
     // The decorator paints the theme background; neutralise Storybook's own.
     backgrounds: { disabled: true },
+    // Zoom levels as CSS viewports, in the toolbar and in the story tests (vitest.config.ts).
+    viewport: {
+      options: {
+        'zoom-400': { name: '400 % zoom (320 × 256)', styles: { width: '320px', height: '256px' }, type: 'mobile' },
+        'zoom-200': { name: '200 % zoom (640 × 400)', styles: { width: '640px', height: '400px' }, type: 'tablet' },
+      },
+    },
   },
 };
 
