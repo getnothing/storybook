@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 import './_demo.css';
 
-const STORYBOOK = 'https://getnothing.github.io/ui/storybook/';
+const STORYBOOK = 'https://ui.getnothing.dev/storybook/';
 const STORIES = [
   { id: 'components-button--variants', name: 'Button' },
   { id: 'components-tabs--variants', name: 'Tabs' },
