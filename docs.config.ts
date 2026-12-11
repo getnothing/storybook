@@ -1,4 +1,4 @@
-// The full Storybook is built and published with nothing ui, at https://getnothing.github.io/ui/storybook/. This site
+// The full Storybook is built and published with nothing ui, at https://ui.getnothing.dev/storybook/. This site
 // is its front door: one home page, no content directory.
 import type { DocsConfig } from '@getnothing/docs';
 
@@ -10,8 +10,8 @@ export default {
   contentDir: false,
   home: {
     actions: [
-      { label: 'Open Storybook', href: 'https://getnothing.github.io/ui/storybook/', variant: 'primary' },
-      { label: 'nothing ui docs', href: 'https://getnothing.github.io/ui/', variant: 'secondary' },
+      { label: 'Open Storybook', href: 'https://ui.getnothing.dev/storybook/', variant: 'primary' },
+      { label: 'nothing ui docs', href: 'https://ui.getnothing.dev/', variant: 'secondary' },
     ],
     demo: 'site/_demo.tsx',
     features: [
@@ -53,6 +53,6 @@ export default {
       { label: 'Themes', value: '4' },
     ],
   },
-  nav: [{ label: 'Storybook', href: 'https://getnothing.github.io/ui/storybook/' }],
+  nav: [{ label: 'Storybook', href: 'https://ui.getnothing.dev/storybook/' }],
   llms: false,
 } satisfies DocsConfig;

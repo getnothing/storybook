@@ -30,7 +30,7 @@ const libraryAliases = [
 export function createViteConfig(env: NodeJS.ProcessEnv = process.env): UserConfig {
   const pagesBase = env.PAGES_BASE_PATH;
   return {
-    // Served at the root of its GitHub Pages site (`/storybook/` on getnothing.github.io, `/` on a custom domain).
+    // nothing ui publishes it under `/storybook/` of ui.getnothing.dev (`PAGES_BASE_PATH=/storybook`); unset, `/`.
     base: pagesBase ? `${pagesBase.replace(/\/$/, '')}/` : '/',
     resolve: { alias: libraryAliases },
     server: { fs: { allow: [uiRoot, '.'] } },

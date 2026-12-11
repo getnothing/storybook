@@ -3,7 +3,7 @@
   <h1>nothing storybook</h1>
   <p><strong>The living catalogue of nothing ui.</strong></p>
   <p>Every component story and the token foundations, with a toolbar for theme, mode, density and icon style.</p>
-  <p><a href="https://getnothing.github.io/storybook/">Website</a> · <a href="https://getnothing.github.io/ui/storybook/">Storybook</a> · <a href="https://getnothing.github.io/ui/">Docs</a> · <a href="https://github.com/getnothing/ui/releases">Changelog</a></p>
+  <p><a href="https://storybook.getnothing.dev/">Website</a> · <a href="https://ui.getnothing.dev/storybook/">Storybook</a> · <a href="https://ui.getnothing.dev/">Docs</a> · <a href="https://github.com/getnothing/ui/releases">Changelog</a></p>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-44474a)](LICENSE)
 [![CI](https://github.com/getnothing/storybook/actions/workflows/ci.yml/badge.svg)](https://github.com/getnothing/storybook/actions/workflows/ci.yml)
@@ -14,7 +14,7 @@
 <p align="center"><img src=".github/assets/hero.webp" width="860" alt="The same confirmation dialog in the neutral, neo-brutalist and editorial themes, light and dark" /></p>
 
 > [!NOTE]
-> Live at [getnothing.github.io/ui/storybook](https://getnothing.github.io/ui/storybook/). Stories live next to each
+> Live at [ui.getnothing.dev/storybook](https://ui.getnothing.dev/storybook/). Stories live next to each
 > component in [getnothing/ui](https://github.com/getnothing/ui); this repository holds the Storybook setup.
 
 ## 📖 Table of Contents
