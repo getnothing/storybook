@@ -56,6 +56,9 @@ export default {
   project: 'storybook',
   title: 'nothing storybook',
   tagline: 'The living catalogue of nothing ui: every component story, the token foundations and a theme toolbar.',
+  seo: {
+    title: 'nothing storybook — the living catalogue of nothing ui',
+  },
   repo: 'getnothing/storybook',
   contentDir: false,
   home: {
@@ -70,6 +73,9 @@ export default {
     fr: {
       tagline:
         'Le catalogue vivant de nothing ui : chaque story de composant, les fondations des tokens et une barre d’outils de thème.',
+      seo: {
+        title: 'nothing storybook — le catalogue vivant de nothing ui',
+      },
       home: {
         actions: translate(actions, [
           { label: 'Ouvrir Storybook' },
@@ -115,6 +121,9 @@ export default {
     es: {
       tagline:
         'El catálogo vivo de nothing ui: cada story de componente, los fundamentos de los tokens y una barra de herramientas de temas.',
+      seo: {
+        title: 'nothing storybook — el catálogo vivo de nothing ui',
+      },
       home: {
         actions: translate(actions, [
           { label: 'Abrir Storybook' },
