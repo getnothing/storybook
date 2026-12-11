@@ -24,10 +24,10 @@
     "@getnothing/ui": "*"
   },
   "devDependencies": {
-    "@getnothing/docs": "^0.1.4",
-    "@getnothing/oxfmt": "^0.1.0",
-    "@getnothing/oxlint": "^0.1.0",
-    "@getnothing/typescript": "^0.1.0",
+    "@getnothing/docs": ">=0.2.0 <1",
+    "@getnothing/oxfmt": ">=0.1.0 <1",
+    "@getnothing/oxlint": ">=0.1.0 <1",
+    "@getnothing/typescript": ">=0.1.0 <1",
     "@storybook/addon-a11y": "^11.0.4",
     "@storybook/addon-docs": "^11.0.4",
     "@storybook/addon-vitest": "^11.0.4",
